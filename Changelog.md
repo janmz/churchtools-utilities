@@ -3,6 +3,21 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [0.2.0.4] - 2026-11-28 15:43:27
+
+### Neu
+
+- `ts/`: `buildServiceCategories` fasst Dienste mit gleichem ersten Wort über
+  Dienstgruppen und Standorte zusammen („Predigt A“, „Predigt Standort B“ →
+  „Predigt“), `servicePrefix` liefert dieses erste Wort, `categoryServiceIds`
+  die Dienste einer Kategorie beider Arten.
+
+### Geändert
+
+- `ts/`: `ServiceCategory` hat jetzt `kind` (`group` | `service`) und
+  `serviceIds`; Schlüssel tragen die Art als Präfix (`group:technik`,
+  `service:predigt`, siehe `CATEGORY_KEY_PREFIX`).
+
 ## [0.1.0.3] - 2026-11-28 12:18:53
 
 ### Geändert

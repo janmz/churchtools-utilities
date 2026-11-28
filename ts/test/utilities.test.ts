@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
     buildCategories,
+    buildServiceCategories,
     campusResolver,
+    categoryServiceIds,
     dayKey,
     escapeHtml,
     foldKey,
     loadEventsWithServices,
     monthGrid,
     readPref,
+    servicePrefix,
     slotDisplayName,
     slotState,
     writePref,
@@ -52,7 +55,47 @@ describe('buildCategories', () => {
         ]);
         expect(categories.map((c) => c.name)).toEqual(['Musik', 'Technik']);
         expect(categories[1]).toMatchObject({ groupIds: [1, 3, 4], campusIds: [1, 2] });
-        expect(categories[0]).toMatchObject({ campusIds: [0] });
+        expect(categories[0]).toMatchObject({ kind: 'group', key: 'group:musik', campusIds: [0] });
+    });
+});
+
+describe('servicePrefix', () => {
+    it('keeps the first word and drops trailing separators', () => {
+        expect(servicePrefix('Predigt A')).toBe('Predigt');
+        expect(servicePrefix('  Predigt   Standort B ')).toBe('Predigt');
+        expect(servicePrefix('Predigt: A')).toBe('Predigt');
+        expect(servicePrefix('Predigt-A')).toBe('Predigt-A');
+        expect(servicePrefix('Moderation')).toBe('Moderation');
+    });
+});
+
+describe('buildServiceCategories', () => {
+    const groups = [
+        { id: 1, name: 'Verkündigung', campusId: 1, sortKey: 1 },
+        { id: 2, name: 'Verkündigung', campusId: 2, sortKey: 1 },
+    ];
+    it('merges services by their first word across campuses and groups', () => {
+        const categories = buildServiceCategories(
+            [
+                { id: 10, name: 'Predigt A', serviceGroupId: 1, sortKey: 1 },
+                { id: 11, name: 'Moderation A', serviceGroupId: 1, sortKey: 2 },
+                { id: 20, name: 'predigt Standort B', serviceGroupId: 2, sortKey: 1 },
+                { id: 30, name: 'Predigt X', serviceGroupId: 99, sortKey: 1 },
+            ],
+            groups,
+        );
+        expect(categories.map((c) => c.key)).toEqual(['service:moderation', 'service:predigt']);
+        expect(categories[1]).toMatchObject({ kind: 'service', name: 'Predigt', serviceIds: [10, 20, 30], groupIds: [1, 2, 99], campusIds: [1, 2] });
+    });
+    it('selects the services of a category', () => {
+        const services = [
+            { id: 10, name: 'Predigt A', serviceGroupId: 1, sortKey: 1 },
+            { id: 11, name: 'Moderation A', serviceGroupId: 1, sortKey: 2 },
+        ];
+        const predigt = buildServiceCategories(services, groups).find((c) => c.name === 'Predigt');
+        expect([...categoryServiceIds(predigt!, services)]).toEqual([10]);
+        const [group] = buildCategories(groups);
+        expect([...categoryServiceIds(group!, services)]).toEqual([10, 11]);
     });
 });
 
