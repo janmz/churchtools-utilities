@@ -1,0 +1,46 @@
+# Changelog
+
+Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
+`version.json`.
+
+## [0.1.0.3] - 2026-11-28 12:18:53
+
+### Geändert
+
+- Testdaten und Kommentare verwenden nur noch neutrale Platzhalter
+  („Max Muster“, „Standort A“, „Musterstadt“) statt realistischer Personen-
+  und Ortsnamen.
+
+## [0.1.0.2] - 2026-11-28 12:02:54
+
+### Neu
+
+- `ctapi.IntFromAny` für tool-eigene Endpunkte, die lose typisierte
+  API-Felder selbst auswerten (z. B. Beziehungen in churchtools-dup).
+- Tests aus churchtools-dup übernommen, die gemeinsamen Code betreffen
+  (Login, Gruppensuche mit Ausweichnamen, Gruppen-ID statt Mitgliedschafts-ID,
+  Reihenfolge beim Gruppenbeitritt, `EnrichPersons`, Exportdatum,
+  flexible Zahlenfelder, Datenschutz-Einwilligung als Array).
+
+## [0.1.0.1] - 2026-11-28 11:48:00
+
+### Neu
+
+- Go-Modul `github.com/janmz/churchtools-utilities` aus dem doppelt gepflegten
+  Code von `churchtools-invite` und `churchtools-dup` aufgebaut (Stand invite
+  inkl. Sicherheitsfixes, ergänzt um die Adress-/Erstellungsdatum-Felder und
+  `EnrichPersons` aus dup):
+  `ctapi`, `ctconfig`, `ctcli`, `csvutil`, `fileacl`, `iolimit`, `termio`, `textnorm`.
+- `ctapi`: exportierte Anfrage-Schicht für tool-spezifische Endpunkte
+  (`CallAPI`, `GetJSONData(Query)`, `PostAPI`, `PutAPI`, `FetchAPIPages`,
+  `FetchAPIList`, `PostLegacyAJAX`, `NewAPIError`, …) und Dienstplanung
+  (`ListServiceGroups`, `ListServices`, `ListCalendars`,
+  `ListEventsWithServices`, `EventService.State`).
+- `ctconfig`: generische sconfig-Speicherung für beliebige Config-Structs,
+  `Connection.Validate`, `ApplyConnectionEnv`, `SetJSONKey`.
+- `ctcli`: deutsche Cobra-Oberfläche, Strg+C, Eingaben, `ResolveNamedItem`
+  (Meldung „nicht gefunden“ jetzt geschlechtsneutral).
+- TypeScript-Paket `ts/` (`@janmz/churchtools-utilities`) für
+  ChurchTools-Erweiterungen.
+- Go-Werkzeuge ignorieren `ts/` (`ignore`-Direktive), damit Go-Dateien aus
+  `node_modules` nicht mitgeprüft werden.

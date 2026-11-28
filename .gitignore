@@ -1,0 +1,29 @@
+# Secrets and local config
+config.json
+.env
+*.local.json
+.*.tmp-*
+
+# Person data never belongs into a library repository
+*.csv
+*.xlsx
+*.ics
+
+# Build output / dependencies
+*.exe
+ts/node_modules/
+ts/dist/
+
+# IDE / AI instructions, review and audit reports
+.cursor/
+.cursorrules
+AGENTS.md
+CLAUDE.md
+.claude/
+securityreport.md
+codereview.md
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
