@@ -3,8 +3,10 @@
  *
  * Inside ChurchTools an extension runs under /ccm/<key>/ and shares the
  * session of the logged-in user: `window.settings.base_url` names the
- * instance and no credentials are needed. Only in local development
- * (`vite dev`) a login with VITE_USERNAME / VITE_PASSWORD is performed.
+ * instance and no credentials are needed. In local development (`vite dev`)
+ * the requests go to a proxy of the dev server (same origin), which forwards
+ * /api to the instance and logs in on the Node side; credentials never belong
+ * into client code, because Vite inlines VITE_* values into the bundle.
  */
 import { churchtoolsClient } from '@churchtools/churchtools-client';
 
@@ -26,11 +28,13 @@ export interface CtReader {
 export interface InitOptions {
     /** Build mode (`import.meta.env.MODE`). */
     mode: string;
-    /** Fallback base URL for development (`VITE_BASE_URL`). */
+    /** Instance for development (`VITE_BASE_URL`); used for links to ChurchTools. */
     devBaseUrl?: string;
-    /** Development login (`VITE_USERNAME` / `VITE_PASSWORD`); ignored in production. */
-    devUsername?: string;
-    devPassword?: string;
+    /**
+     * Development only: send API requests to the dev server's own origin,
+     * whose proxy forwards /api to the instance. Ignored outside development.
+     */
+    devProxy?: boolean;
 }
 
 declare global {
@@ -50,15 +54,13 @@ export function resolveBaseUrl(devBaseUrl?: string): string {
 }
 
 /**
- * Configures the global ChurchTools client and, in development mode only,
- * logs in with the given credentials. Returns the client as {@link CtReader}
- * and the base URL.
+ * Configures the global ChurchTools client. Returns it as {@link CtReader}
+ * and the instance's base URL (for links into ChurchTools). With `devProxy`
+ * in development the client talks to the dev server's origin instead.
  */
-export async function initChurchTools(options: InitOptions): Promise<{ api: CtReader; baseUrl: string }> {
+export function initChurchTools(options: InitOptions): { api: CtReader; baseUrl: string } {
     const baseUrl = resolveBaseUrl(options.devBaseUrl);
-    churchtoolsClient.setBaseUrl(baseUrl);
-    if (options.mode === 'development' && options.devUsername && options.devPassword) {
-        await churchtoolsClient.post('/login', { username: options.devUsername, password: options.devPassword });
-    }
-    return { api: churchtoolsClient as unknown as CtReader, baseUrl };
+    const viaProxy = options.mode === 'development' && options.devProxy === true && typeof window !== 'undefined';
+    churchtoolsClient.setBaseUrl(viaProxy ? window.location.origin : baseUrl);
+    return { api: churchtoolsClient, baseUrl };
 }

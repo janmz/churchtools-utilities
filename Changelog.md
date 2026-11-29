@@ -3,6 +3,17 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [0.3.0.5] - 2026-11-29 12:59:18
+
+### Geändert
+
+- `ts/`: `initChurchTools` meldet sich nicht mehr selbst an und ist synchron.
+  Neu ist `devProxy`: Im Entwicklungsmodus geht der Client an die eigene
+  Adresse des Entwicklungsservers, dessen Proxy `/api` weiterleitet und sich
+  anmeldet. `devUsername`/`devPassword` entfallen, weil Vite `VITE_*`-Werte in
+  das gebaute Bundle schreibt und Zugangsdaten so in die Erweiterung gelangen
+  könnten. Der zurückgegebene `baseUrl` bleibt die Instanz (für Links).
+
 ## [0.2.0.4] - 2026-11-28 15:43:27
 
 ### Neu
