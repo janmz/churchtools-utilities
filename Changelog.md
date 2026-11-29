@@ -3,6 +3,19 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [0.4.1.7] - 2026-11-29 14:11:51
+
+### Sicherheit
+
+- `golang.org/x/sys` von v0.29.0 auf v0.44.0 (GO-2026-5024; vom Code nicht
+  aufgerufen). v0.44.0 ist die älteste korrigierte Version und verlangt kein
+  neueres Go als 1.25.
+- `ts/`: `minimatch` für typescript-eslint per `overrides` auf 11.0.8
+  festgelegt (GHSA-g3hv-75wg-m249, ReDoS; nur Lint-Werkzeug). Die korrigierte
+  typescript-eslint-Version ist jünger als 14 Tage, minimatch 11.0.8 nicht.
+- Tests: realistische Instanznamen in `ctapi/instance_test.go` durch neutrale
+  Platzhalter ersetzt.
+
 ## [0.4.0.6] - 2026-11-29 13:51:28
 
 ### Neu

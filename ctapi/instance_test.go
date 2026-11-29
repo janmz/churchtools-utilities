@@ -11,19 +11,19 @@ func TestMainInstanceURL(t *testing.T) {
 	}{
 		{
 			name:   "sub instance",
-			input:  "https://emk-rheinmain.church.tools",
-			want:   "https://emk.church.tools",
+			input:  "https://gemeinde-unterstadt.church.tools",
+			want:   "https://gemeinde.church.tools",
 			wantOK: true,
 		},
 		{
 			name:   "sub instance trailing slash",
-			input:  "https://emk-rheinmain.church.tools/",
-			want:   "https://emk.church.tools",
+			input:  "https://gemeinde-unterstadt.church.tools/",
+			want:   "https://gemeinde.church.tools",
 			wantOK: true,
 		},
 		{
 			name:   "main instance",
-			input:  "https://emk.church.tools",
+			input:  "https://gemeinde.church.tools",
 			wantOK: false,
 		},
 		{
@@ -33,7 +33,7 @@ func TestMainInstanceURL(t *testing.T) {
 		},
 		{
 			name:   "no hyphen",
-			input:  "https://emkrheinmain.church.tools",
+			input:  "https://gemeindeunterstadt.church.tools",
 			wantOK: false,
 		},
 	}
