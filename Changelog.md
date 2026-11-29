@@ -3,6 +3,14 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [1.0.0.8] - 2026-11-29 17:41:53
+
+### Geändert
+
+- Erste stabile Version: Go-Modul als Tag `v1.0.0`, TS-Paket `ts/` als
+  Version 1.0.0. Keine Änderung an Schnittstellen oder Verhalten gegenüber
+  0.4.1.7.
+
 ## [0.4.1.7] - 2026-11-29 14:11:51
 
 ### Sicherheit
