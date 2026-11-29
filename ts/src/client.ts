@@ -24,6 +24,14 @@ export interface CtReader {
     getAllPages<T>(uri: string, params?: QueryParams, resultsPerPage?: number): Promise<T[]>;
 }
 
+/** Writing part of the ChurchTools client (PUT below /api, with CSRF token). */
+export interface CtWriter {
+    put<T>(uri: string, data: Record<string, unknown>): Promise<T>;
+}
+
+/** Reading and writing client. */
+export type CtClient = CtReader & CtWriter;
+
 /** Options for {@link initChurchTools}. */
 export interface InitOptions {
     /** Build mode (`import.meta.env.MODE`). */
@@ -54,13 +62,16 @@ export function resolveBaseUrl(devBaseUrl?: string): string {
 }
 
 /**
- * Configures the global ChurchTools client. Returns it as {@link CtReader}
+ * Configures the global ChurchTools client. Returns it as {@link CtClient}
  * and the instance's base URL (for links into ChurchTools). With `devProxy`
  * in development the client talks to the dev server's origin instead.
+ * Writing requests carry the CSRF token ChurchTools requires for the
+ * browser session (loaded once from /api/csrftoken).
  */
-export function initChurchTools(options: InitOptions): { api: CtReader; baseUrl: string } {
+export function initChurchTools(options: InitOptions): { api: CtClient; baseUrl: string } {
     const baseUrl = resolveBaseUrl(options.devBaseUrl);
     const viaProxy = options.mode === 'development' && options.devProxy === true && typeof window !== 'undefined';
     churchtoolsClient.setBaseUrl(viaProxy ? window.location.origin : baseUrl);
+    churchtoolsClient.setLoadCSRFForAPI();
     return { api: churchtoolsClient, baseUrl };
 }

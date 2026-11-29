@@ -3,6 +3,18 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [0.4.0.6] - 2026-11-29 13:51:28
+
+### Neu
+
+- `ts/`: Dienste einteilen – `loadServiceCandidates` (mögliche Personen eines
+  Dienstes in einem Termin, `GET /events/{id}/services/{id}/candidates`),
+  `assignServiceRequest` (Person als „angefragt“ eintragen,
+  `PUT /events/{id}/servicerequests/{id}`), `candidateEntries` (Abwesende
+  entfernen, Personen mit anderem Dienst am selben Tag markieren, sortieren).
+- `ts/`: `CtWriter`/`CtClient`; `initChurchTools` schaltet das CSRF-Token für
+  Schreibzugriffe ein (nötig für die Browser-Sitzung in ChurchTools).
+
 ## [0.3.0.5] - 2026-11-29 12:59:18
 
 ### Geändert

@@ -3,6 +3,7 @@
  */
 export * from './client';
 export * from './serviceplan';
+export * from './assign';
 export * from './campus';
 export * from './dates';
 export * from './text';
