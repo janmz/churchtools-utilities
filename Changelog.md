@@ -3,6 +3,30 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [1.1.0.11] - 2026-11-30 16:03:34
+
+### Neu
+
+- `ts/`: `loadGroupCandidates` – Kandidaten aus Gruppenmitgliedschaften
+  statt aus einem Termin: aktive Mitglieder der Gruppen mit ihren
+  Abwesenheiten an einem Tag (`GET /persons/{id}/absences` mit Datumsfilter,
+  ohne ihn fehlen manche Abwesenheiten), im Format des Kandidaten-Endpunkts.
+  Nicht lesbare Gruppen werden übersprungen, nicht lesbare Abwesenheiten
+  gelten als „anwesend“; höchstens sechs Abfragen gleichzeitig, Cache je
+  Person und Tag.
+- `Service`: Felder `groupIds` und `onlyAssignFromGroups`.
+
+## [1.1.0.10] - 2026-11-30 15:37:33
+
+### Neu
+
+- `ts/`: `candidateEntries` nimmt optional den Ziel-Dienst und -Termin
+  (`CandidateTarget`): Personen, die diesen Dienst im Termin schon haben,
+  fallen weg (auch wenn ChurchTools sie als „anderer Dienst am selben Tag“
+  meldet); Personen mit einer früheren, nicht zugesagten (ungültig
+  gewordenen) Anfrage für diesen Dienst werden als `declined` markiert. Ohne
+  Ziel bleibt das Verhalten wie bisher; `CandidateEntry.declined` ist neu.
+
 ## [1.0.1.9] - 2026-11-30 13:27:13
 
 ### Behoben

@@ -42,6 +42,10 @@ export interface Service {
     serviceGroupId: number;
     sortKey: number;
     hidePersonName?: boolean;
+    /** Groups whose members are the candidates of this service. */
+    groupIds?: number[] | null;
+    /** ChurchTools only allows persons of these groups. */
+    onlyAssignFromGroups?: boolean;
 }
 
 /** Calendar; campusId links its events to a campus. */
