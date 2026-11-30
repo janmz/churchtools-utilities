@@ -1,6 +1,6 @@
 {
   "name": "@janmz/churchtools-utilities",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Gemeinsame TypeScript-Helfer für ChurchTools-Erweiterungen (Dienstplanung, Standorte, Datum, Ausgabe).",
   "license": "MIT",

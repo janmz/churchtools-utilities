@@ -3,6 +3,15 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [1.0.1.9] - 2026-11-30 13:27:13
+
+### Behoben
+
+- `ts/package-lock.json`: fehlende Einträge `@emnapi/core` und
+  `@emnapi/runtime` 2.0.0-beta.2 (optionale Abhängigkeiten von Vite/Rolldown
+  für wasm32) ergänzt. npm 11 ließ das Lockfile durchgehen, `npm ci` mit dem
+  npm 10 von Node 22 brach in der CI mit „Missing … from lock file“ ab.
+
 ## [1.0.0.8] - 2026-11-29 17:41:53
 
 ### Geändert
