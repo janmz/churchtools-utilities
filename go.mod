@@ -1,6 +1,6 @@
 module github.com/janmz/churchtools-utilities
 
-go 1.25.0
+go 1.26.0
 
 // The TypeScript package (incl. node_modules with third-party Go files).
 ignore ./ts
@@ -8,8 +8,8 @@ ignore ./ts
 require (
 	github.com/janmz/sconfig/v3 v3.1.1
 	github.com/spf13/cobra v1.9.1
-	golang.org/x/sys v0.44.0
-	golang.org/x/term v0.28.0
+	golang.org/x/sys v0.50.0
+	golang.org/x/term v0.48.0
 )
 
 require (
