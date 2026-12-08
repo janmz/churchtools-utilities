@@ -3,6 +3,22 @@
 Änderungen an der gemeinsamen Bibliothek (Go-Modul und `ts/`). Version in
 `version.json`.
 
+## [1.1.1.12] - 2026-12-08 20:46:54
+
+- Fix: Vulnuarable includes and installation process
+
+### Sicherheit
+
+- `ts/`: Entwicklungswerkzeuge `cross-spawn` 7.1.2 (kritische Lücken unter
+  Windows) und `minimatch` 11.0.10 (Override angehoben). Lockfile mit
+  npm 10.9.11 erzeugt (npm 10 aus Node 22 in der CI).
+- `scripts/npm-audit.sh` in `scripts/ci.sh`: hohe und kritische Lücken in
+  Laufzeitabhängigkeiten lassen die Prüfung scheitern, Lücken in
+  Entwicklungswerkzeugen werden nur gemeldet; ohne Netz nur eine Warnung,
+  `SKIP_AUDIT=1` überspringt.
+- CI läuft zusätzlich wöchentlich; Dependabot für npm (`ts/`), Go und GitHub
+  Actions mit 14 Tagen Wartezeit (Sicherheitsupdates ohne Wartezeit).
+
 ## [1.1.0.11] - 2026-11-30 16:03:34
 
 ### Neu

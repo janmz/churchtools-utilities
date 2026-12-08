@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Local and CI checks for churchtools-utilities:
 #   Go:  tidy, gofmt, vet, staticcheck, tests
-#   TS:  typecheck, ESLint, Vitest (ts/)
+#   TS:  typecheck, ESLint, Vitest, npm audit (ts/)
 #   Repo: EN/DE doc pairs, version.json and Changelog consistent
 # SKIP_STATICCHECK=1 skips staticcheck (needs Go >= 1.26), SKIP_TS=1 the
-# TypeScript part.
+# TypeScript part, SKIP_AUDIT=1 only npm audit.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -44,6 +44,7 @@ go test ./...
 
 if [ "${SKIP_TS:-}" != "1" ]; then
   (cd ts && npm run check)
+  bash scripts/npm-audit.sh ts
 fi
 
 echo "CI checks passed."

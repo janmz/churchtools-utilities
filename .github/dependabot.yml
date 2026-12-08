@@ -1,0 +1,33 @@
+version: 2
+# Version updates only for releases at least 14 days old (protection against
+# compromised releases); security updates are not delayed by the cooldown.
+# The development tools in ts/ are the same as in the extensions using this
+# library: apply updates there as well (their repositories cannot be updated
+# by Dependabot because of the local file:/replace references).
+updates:
+  - package-ecosystem: npm
+    directory: /ts
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    groups:
+      dev-tools:
+        dependency-type: development
+
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
