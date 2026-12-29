@@ -6,7 +6,7 @@ go 1.25.0
 ignore ./ts
 
 require (
-	github.com/janmz/sconfig/v3 v3.1.1
+	github.com/janmz/sconfig/v3 v3.2.1
 	github.com/spf13/cobra v1.9.1
 	golang.org/x/sys v0.44.0
 	golang.org/x/term v0.28.0
